@@ -1,6 +1,6 @@
 const values = [
   true, 'hello', 5, 12, -200, false, false, 'word',
-  0, 'JavaScript', 3.5, true, undefined, null, 10n, Symbol('id'), [],
+  0, 'JavaScript', 3.5, true, undefined, null, 10n, Symbol('id'),
 ];
 
 function countWithKnownTypes(arr) {
@@ -12,17 +12,17 @@ function countWithKnownTypes(arr) {
     object: 0,
     bigint: 0,
     symbol: 0,
-    function: 0,
   };
 
   for (const value of arr) {
     const type = typeof value;
     res[type]++;
   }
+  
   return res;
 }
 
-function dt(arr) {
+function countWithDynamicTypes(arr) {
   const res = {};
   for (const value of arr) {
     const type = typeof value;
@@ -36,7 +36,7 @@ function dt(arr) {
 
 if (require.main === module) {
   console.dir(countWithKnownTypes(values));
-  console.dir(dt(values));
+  console.dir(countWithDynamicTypes(values));
 }
 
-module.exports = { countWithKnownTypes, countWithDynamicTypes: dt, dt };
+module.exports = { countWithKnownTypes, countWithDynamicTypes };
