@@ -11,7 +11,7 @@ function seq(...fns) {
     }
 
     let res = next;
-    for (let i = fns.length - 1; i >= 0; i--) {
+    for (let i = 0; i < fns.length; i++) {
       const fn = fns[i];
       res = fn(res);
     }
